@@ -188,26 +188,24 @@ export function QRCraftStudio({
       "extra-rounded",
     ];
     const dot = dots[Math.floor(Math.random() * dots.length)];
-    handleChangeConfig(
-      {
-        ...config,
-        fgType: pal.fgType,
-        fgColor: pal.fgColor,
-        fgColor2: pal.fgColor2,
-        fgGradientAngle: pal.fgAngle,
-        useCustomCornerColors: true,
-        cornerSquareColor: pal.cornerSquareColor,
-        cornerDotColor: pal.cornerDotColor,
-        dotType: dot,
-        cardBgId: "custom",
-        cardBgType: pal.bgType,
-        cardBgColor: pal.bgColor,
-        cardBgColor2: pal.bgColor2 ?? pal.bgColor,
-        cardBgColor3: undefined,
-        cardBgAngle: pal.bgAngle ?? 135,
-      },
-      true
-    );
+    const candidate: QRConfig = {
+      ...config,
+      fgType: pal.fgType,
+      fgColor: pal.fgColor,
+      fgColor2: pal.fgColor2,
+      fgGradientAngle: pal.fgAngle,
+      useCustomCornerColors: true,
+      cornerSquareColor: pal.cornerSquareColor,
+      cornerDotColor: pal.cornerDotColor,
+      dotType: dot,
+      cardBgId: "custom",
+      cardBgType: pal.bgType,
+      cardBgColor: pal.bgColor,
+      cardBgColor2: pal.bgColor2 ?? pal.bgColor,
+      cardBgColor3: undefined,
+      cardBgAngle: pal.bgAngle ?? 135,
+    };
+    handleChangeConfig(candidate, true);
     toast(t.preview.randomized, "success");
   }, [config, handleChangeConfig, toast, t]);
 

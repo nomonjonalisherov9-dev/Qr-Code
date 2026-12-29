@@ -101,6 +101,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={toggleTheme}
+              aria-label="Toggle theme"
               className="studio-btn rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-2 text-[var(--text)]"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -311,6 +312,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={toggleTheme}
+              aria-label="Toggle theme"
               className="studio-btn flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)]"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

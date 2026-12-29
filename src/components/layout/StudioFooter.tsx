@@ -138,6 +138,9 @@ export function StudioFooter({ settings }: StudioFooterProps) {
           onClick={() => setFeedbackOpen(false)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.feedback.title}
             className="w-full max-w-lg rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
