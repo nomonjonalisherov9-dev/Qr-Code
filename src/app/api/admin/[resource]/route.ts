@@ -163,7 +163,7 @@ export async function PATCH(
   // Special case: site_settings singleton upsert
   if (resource === "settings") {
     const id = typeof body.id === "string" ? body.id : "default";
-    const updates = { ...body, id };
+    const updates: Record<string, unknown> = { ...body, id };
     delete updates.updated_at;
     const { data, error } = await sb
       .from(table)
